@@ -1,0 +1,22 @@
+{
+	"name": "LS_Parent_SqlServer_DW1",
+	"type": "Microsoft.DataFactory/factories/linkedservices",
+	"properties": {
+		"description": "Selfhosted IR for Onprem Server Parent",
+		"annotations": [],
+		"type": "SqlServer",
+		"typeProperties": {
+			"server": "RAJNISH-PC\\SQLEXPRESS",
+			"database": "sqlmigration",
+			"encrypt": "mandatory",
+			"trustServerCertificate": true,
+			"authenticationType": "SQL",
+			"userName": "rajnishlog",
+			"encryptedCredential": "eyJDcmVkZW50aWFsSWQiOiI3M2EwZGNiYy05MGY2LTRiMzUtYjdhZC1iOGQ5Mjc1OGE5NWEiLCJWZXJzaW9uIjoiMi4wIiwiQ2xhc3NUeXBlIjoiTWljcm9zb2Z0LkRhdGFQcm94eS5Db3JlLkludGVyU2VydmljZURhdGFDb250cmFjdC5DcmVkZW50aWFsU1UwNkNZMTQifQ=="
+		},
+		"connectVia": {
+			"referenceName": "integrationRuntime1",
+			"type": "IntegrationRuntimeReference"
+		}
+	}
+}

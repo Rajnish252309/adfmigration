@@ -1,6 +1,12 @@
 {
 	"name": "integrationRuntime1",
 	"properties": {
-		"type": "SelfHosted"
+		"type": "SelfHosted",
+		"typeProperties": {
+			"linkedInfo": {
+				"resourceId": "/subscriptions/6ded485e-a225-4735-8c3b-61b5f564aa52/resourcegroups/rg_dev_chevronproject/providers/Microsoft.DataFactory/factories/adf-dev-chevronproject/integrationruntimes/integrationRuntime1",
+				"authorizationType": "Rbac"
+			}
+		}
 	}
 }

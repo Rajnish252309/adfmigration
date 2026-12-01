@@ -1,0 +1,16 @@
+{
+	"name": "adfdevtotalenergiesproject",
+	"properties": {
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "eastus",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "b0275e70-2f1e-4e0e-9001-0fcbe7188a90",
+		"tenantId": "56484e57-1dc4-4661-8b93-8970ecacf3cb"
+	}
+}
