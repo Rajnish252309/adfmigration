@@ -7,59 +7,39 @@
 			"metadata": "Data Factory name",
 			"defaultValue": "adf-dev-chevronproject"
 		},
+		"LS_SOURCE_CSV_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'LS_SOURCE_CSV'"
+		},
 		"LS_SQL_TO_ADLS_accountKey": {
 			"type": "secureString",
 			"metadata": "Secure string for 'accountKey' of 'LS_SQL_TO_ADLS'"
 		},
-		"LS_SQLSERVER_password": {
+		"LS_ONPrem_SqlServer_DW_password": {
 			"type": "secureString",
-			"metadata": "Secure string for 'password' of 'LS_SQLSERVER'"
+			"metadata": "Secure string for 'password' of 'LS_ONPrem_SqlServer_DW'"
 		},
-		"LS_SQLSERVER_DB_password": {
-			"type": "secureString",
-			"metadata": "Secure string for 'password' of 'LS_SQLSERVER_DB'"
-		},
-		"LS_SQLSERVER_DUM_password": {
-			"type": "secureString",
-			"metadata": "Secure string for 'password' of 'LS_SQLSERVER_DUM'"
+		"LS_SOURCE_CSV_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://adlsdevsourceproject001.dfs.core.windows.net/"
 		},
 		"LS_SQL_TO_ADLS_properties_typeProperties_url": {
 			"type": "string",
 			"defaultValue": "https://adlsdevbank002.dfs.core.windows.net/"
 		},
-		"LS_SQLSERVER_properties_typeProperties_server": {
+		"integrationRuntime1_properties_typeProperties_linkedInfo_resourceId": {
+			"type": "string",
+			"defaultValue": "/subscriptions/6ded485e-a225-4735-8c3b-61b5f564aa52/resourcegroups/rg_dev_chevronproject/providers/Microsoft.DataFactory/factories/adf-dev-chevronproject/integrationruntimes/integrationRuntime1"
+		},
+		"LS_ONPrem_SqlServer_DW_properties_typeProperties_server": {
 			"type": "string",
 			"defaultValue": "RAJNISH-PC\\SQLEXPRESS"
 		},
-		"LS_SQLSERVER_properties_typeProperties_database": {
+		"LS_ONPrem_SqlServer_DW_properties_typeProperties_database": {
 			"type": "string",
-			"defaultValue": "Adventureworks2025"
+			"defaultValue": "sqlmigration"
 		},
-		"LS_SQLSERVER_properties_typeProperties_userName": {
-			"type": "string",
-			"defaultValue": "rajnishlog"
-		},
-		"LS_SQLSERVER_DB_properties_typeProperties_server": {
-			"type": "string",
-			"defaultValue": "RAJNISH-PC\\SQLEXPRESS"
-		},
-		"LS_SQLSERVER_DB_properties_typeProperties_database": {
-			"type": "string",
-			"defaultValue": "Adventureworks2025"
-		},
-		"LS_SQLSERVER_DB_properties_typeProperties_userName": {
-			"type": "string",
-			"defaultValue": "rajnishlog"
-		},
-		"LS_SQLSERVER_DUM_properties_typeProperties_server": {
-			"type": "string",
-			"defaultValue": "RAJNISH-PC\\SQLEXPRESS"
-		},
-		"LS_SQLSERVER_DUM_properties_typeProperties_database": {
-			"type": "string",
-			"defaultValue": "Adventureworks2025"
-		},
-		"LS_SQLSERVER_DUM_properties_typeProperties_userName": {
+		"LS_ONPrem_SqlServer_DW_properties_typeProperties_userName": {
 			"type": "string",
 			"defaultValue": "rajnishlog"
 		}
@@ -68,6 +48,23 @@
 		"factoryId": "[concat('Microsoft.DataFactory/factories/', parameters('factoryName'))]"
 	},
 	"resources": [
+		{
+			"name": "[concat(parameters('factoryName'), '/LS_SOURCE_CSV')]",
+			"type": "Microsoft.DataFactory/factories/linkedServices",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"annotations": [],
+				"type": "AzureBlobFS",
+				"typeProperties": {
+					"url": "[parameters('LS_SOURCE_CSV_properties_typeProperties_url')]",
+					"accountKey": {
+						"type": "SecureString",
+						"value": "[parameters('LS_SOURCE_CSV_accountKey')]"
+					}
+				}
+			},
+			"dependsOn": []
+		},
 		{
 			"name": "[concat(parameters('factoryName'), '/LS_SQL_TO_ADLS')]",
 			"type": "Microsoft.DataFactory/factories/linkedServices",
@@ -91,7 +88,12 @@
 			"apiVersion": "2018-06-01",
 			"properties": {
 				"type": "SelfHosted",
-				"typeProperties": {}
+				"typeProperties": {
+					"linkedInfo": {
+						"resourceId": "[parameters('integrationRuntime1_properties_typeProperties_linkedInfo_resourceId')]",
+						"authorizationType": "Rbac"
+					}
+				}
 			},
 			"dependsOn": []
 		},
@@ -404,7 +406,9 @@
 					}
 				]
 			},
-			"dependsOn": []
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/linkedServices/LS_SOURCE_CSV')]"
+			]
 		},
 		{
 			"name": "[concat(parameters('factoryName'), '/DS_SQL_TO_ADLS')]",
@@ -490,6 +494,41 @@
 			"dependsOn": [
 				"[concat(variables('factoryId'), '/linkedServices/LS_SQL_TO_ADLS')]"
 			]
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/DS_SqlTable_Parquet1')]",
+			"type": "Microsoft.DataFactory/factories/datasets",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"linkedServiceName": {
+					"referenceName": "ADLS_SQL_PARQUET",
+					"type": "LinkedServiceReference"
+				},
+				"parameters": {
+					"Table_Name": {
+						"type": "string"
+					}
+				},
+				"annotations": [],
+				"type": "Parquet",
+				"typeProperties": {
+					"location": {
+						"type": "AzureBlobFSLocation",
+						"fileName": {
+							"value": "@concat(dataset().Table_Name,'_',formatDateTime(utcNow(),'yyyy/MM/ddHHmmss'),'.parquet')",
+							"type": "Expression"
+						},
+						"folderPath": {
+							"value": "@concat(dataset().Table_Name,'/',formatDateTime(utcNow(),'yyyy/MM/dd'))",
+							"type": "Expression"
+						},
+						"fileSystem": "retaildw"
+					},
+					"compressionCodec": "snappy"
+				},
+				"schema": []
+			},
+			"dependsOn": []
 		},
 		{
 			"name": "[concat(parameters('factoryName'), '/DelimitedText1')]",
@@ -709,78 +748,22 @@
 			"dependsOn": []
 		},
 		{
-			"name": "[concat(parameters('factoryName'), '/LS_SQLSERVER')]",
+			"name": "[concat(parameters('factoryName'), '/LS_ONPrem_SqlServer_DW')]",
 			"type": "Microsoft.DataFactory/factories/linkedServices",
 			"apiVersion": "2018-06-01",
 			"properties": {
 				"annotations": [],
 				"type": "SqlServer",
 				"typeProperties": {
-					"server": "[parameters('LS_SQLSERVER_properties_typeProperties_server')]",
-					"database": "[parameters('LS_SQLSERVER_properties_typeProperties_database')]",
-					"encrypt": "optional",
-					"trustServerCertificate": false,
+					"server": "[parameters('LS_ONPrem_SqlServer_DW_properties_typeProperties_server')]",
+					"database": "[parameters('LS_ONPrem_SqlServer_DW_properties_typeProperties_database')]",
+					"encrypt": "mandatory",
+					"trustServerCertificate": true,
 					"authenticationType": "SQL",
-					"userName": "[parameters('LS_SQLSERVER_properties_typeProperties_userName')]",
+					"userName": "[parameters('LS_ONPrem_SqlServer_DW_properties_typeProperties_userName')]",
 					"password": {
 						"type": "SecureString",
-						"value": "[parameters('LS_SQLSERVER_password')]"
-					}
-				},
-				"connectVia": {
-					"referenceName": "integrationRuntime1",
-					"type": "IntegrationRuntimeReference"
-				}
-			},
-			"dependsOn": [
-				"[concat(variables('factoryId'), '/integrationRuntimes/integrationRuntime1')]"
-			]
-		},
-		{
-			"name": "[concat(parameters('factoryName'), '/LS_SQLSERVER_DB')]",
-			"type": "Microsoft.DataFactory/factories/linkedServices",
-			"apiVersion": "2018-06-01",
-			"properties": {
-				"annotations": [],
-				"type": "SqlServer",
-				"typeProperties": {
-					"server": "[parameters('LS_SQLSERVER_DB_properties_typeProperties_server')]",
-					"database": "[parameters('LS_SQLSERVER_DB_properties_typeProperties_database')]",
-					"encrypt": "optional",
-					"trustServerCertificate": false,
-					"authenticationType": "SQL",
-					"userName": "[parameters('LS_SQLSERVER_DB_properties_typeProperties_userName')]",
-					"password": {
-						"type": "SecureString",
-						"value": "[parameters('LS_SQLSERVER_DB_password')]"
-					}
-				},
-				"connectVia": {
-					"referenceName": "integrationRuntime1",
-					"type": "IntegrationRuntimeReference"
-				}
-			},
-			"dependsOn": [
-				"[concat(variables('factoryId'), '/integrationRuntimes/integrationRuntime1')]"
-			]
-		},
-		{
-			"name": "[concat(parameters('factoryName'), '/LS_SQLSERVER_DUM')]",
-			"type": "Microsoft.DataFactory/factories/linkedServices",
-			"apiVersion": "2018-06-01",
-			"properties": {
-				"annotations": [],
-				"type": "SqlServer",
-				"typeProperties": {
-					"server": "[parameters('LS_SQLSERVER_DUM_properties_typeProperties_server')]",
-					"database": "[parameters('LS_SQLSERVER_DUM_properties_typeProperties_database')]",
-					"encrypt": "optional",
-					"trustServerCertificate": false,
-					"authenticationType": "SQL",
-					"userName": "[parameters('LS_SQLSERVER_DUM_properties_typeProperties_userName')]",
-					"password": {
-						"type": "SecureString",
-						"value": "[parameters('LS_SQLSERVER_DUM_password')]"
+						"value": "[parameters('LS_ONPrem_SqlServer_DW_password')]"
 					}
 				},
 				"connectVia": {

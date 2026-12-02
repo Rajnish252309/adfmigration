@@ -7,6 +7,10 @@
 			"metadata": "Data Factory name",
 			"defaultValue": "adf-dev-chevronproject"
 		},
+		"ADLS_SQL_PARQUET_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'ADLS_SQL_PARQUET'"
+		},
 		"AzureDataLakeStorage1_accountKey": {
 			"type": "secureString",
 			"metadata": "Secure string for 'accountKey' of 'AzureDataLakeStorage1'"
@@ -75,6 +79,22 @@
 			"type": "secureString",
 			"metadata": "Secure string for 'accountKey' of 'LS_MULTIPLEFILES_CSV'"
 		},
+		"LS_ONPrem_SqlServer_DW_password": {
+			"type": "secureString",
+			"metadata": "Secure string for 'password' of 'LS_ONPrem_SqlServer_DW'"
+		},
+		"LS_Parent_SqlServer_DW_password": {
+			"type": "secureString",
+			"metadata": "Secure string for 'password' of 'LS_Parent_SqlServer_DW'"
+		},
+		"LS_Parent_SqlServer_DW1_password": {
+			"type": "secureString",
+			"metadata": "Secure string for 'password' of 'LS_Parent_SqlServer_DW1'"
+		},
+		"LS_Parent_SqlServer_DW2_password": {
+			"type": "secureString",
+			"metadata": "Secure string for 'password' of 'LS_Parent_SqlServer_DW2'"
+		},
 		"LS_SINK_PARQUET_accountKey": {
 			"type": "secureString",
 			"metadata": "Secure string for 'accountKey' of 'LS_SINK_PARQUET'"
@@ -95,6 +115,10 @@
 			"type": "secureString",
 			"metadata": "Secure string for 'password' of 'LS_SQLSERVER_DUM'"
 		},
+		"LS_SQLSERVER_TBLLKUP_password": {
+			"type": "secureString",
+			"metadata": "Secure string for 'password' of 'LS_SQLSERVER_TBLLKUP'"
+		},
 		"LS_SQL_TO_ADLS_accountKey": {
 			"type": "secureString",
 			"metadata": "Secure string for 'accountKey' of 'LS_SQL_TO_ADLS'"
@@ -102,6 +126,10 @@
 		"LS_SRC_SQLSERVER_TO_ADLS_password": {
 			"type": "secureString",
 			"metadata": "Secure string for 'password' of 'LS_SRC_SQLSERVER_TO_ADLS'"
+		},
+		"ADLS_SQL_PARQUET_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://adlsdevtotalenergiesproj.dfs.core.windows.net/"
 		},
 		"AzureDataLakeStorage1_properties_typeProperties_url": {
 			"type": "string",
@@ -171,6 +199,54 @@
 			"type": "string",
 			"defaultValue": "https://adlsdevsink004.dfs.core.windows.net/"
 		},
+		"LS_ONPrem_SqlServer_DW_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "RAJNISH-PC\\SQLEXPRESS"
+		},
+		"LS_ONPrem_SqlServer_DW_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "sqlmigration"
+		},
+		"LS_ONPrem_SqlServer_DW_properties_typeProperties_userName": {
+			"type": "string",
+			"defaultValue": "rajnishlog"
+		},
+		"LS_Parent_SqlServer_DW_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "RAJNISH-PC\\SQLEXPRESS"
+		},
+		"LS_Parent_SqlServer_DW_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "sqlmigration"
+		},
+		"LS_Parent_SqlServer_DW_properties_typeProperties_userName": {
+			"type": "string",
+			"defaultValue": "rajnishlog"
+		},
+		"LS_Parent_SqlServer_DW1_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "RAJNISH-PC\\SQLEXPRESS"
+		},
+		"LS_Parent_SqlServer_DW1_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "sqlmigration"
+		},
+		"LS_Parent_SqlServer_DW1_properties_typeProperties_userName": {
+			"type": "string",
+			"defaultValue": "rajnishlog"
+		},
+		"LS_Parent_SqlServer_DW2_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "RAJNISH-PC\\SQLEXPRESS"
+		},
+		"LS_Parent_SqlServer_DW2_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "sqlmigration"
+		},
+		"LS_Parent_SqlServer_DW2_properties_typeProperties_userName": {
+			"type": "string",
+			"defaultValue": "rajnishlog"
+		},
 		"LS_RESTAPI_properties_typeProperties_url": {
 			"type": "string",
 			"defaultValue": "https://retoolapi.dev/5yDVOt/data"
@@ -219,6 +295,18 @@
 			"type": "string",
 			"defaultValue": "rajnishlog"
 		},
+		"LS_SQLSERVER_TBLLKUP_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "RAJNISH-PC\\SQLEXPRESS"
+		},
+		"LS_SQLSERVER_TBLLKUP_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "sqlmigration"
+		},
+		"LS_SQLSERVER_TBLLKUP_properties_typeProperties_userName": {
+			"type": "string",
+			"defaultValue": "rajnishlog"
+		},
 		"LS_SQL_TO_ADLS_properties_typeProperties_url": {
 			"type": "string",
 			"defaultValue": "https://adlsdevbank002.dfs.core.windows.net/"
@@ -238,6 +326,10 @@
 		"EVENTTRIGGER_MANUALEFILES1_properties_typeProperties_scope": {
 			"type": "string",
 			"defaultValue": "/subscriptions/6ded485e-a225-4735-8c3b-61b5f564aa52/resourceGroups/rg_dev_chevronproject/providers/Microsoft.Storage/storageAccounts/adlsdevcsvtrigger4"
+		},
+		"integrationRuntime1_properties_typeProperties_linkedInfo_resourceId": {
+			"type": "string",
+			"defaultValue": "/subscriptions/6ded485e-a225-4735-8c3b-61b5f564aa52/resourcegroups/rg_dev_chevronproject/providers/Microsoft.DataFactory/factories/adf-dev-chevronproject/integrationruntimes/integrationRuntime1"
 		},
 		"containerUri": {
 			"type": "string",
@@ -265,6 +357,9 @@
 				"parameters": {
 					"factoryName": {
 						"value": "[parameters('factoryName')]"
+					},
+					"ADLS_SQL_PARQUET_accountKey": {
+						"value": "[parameters('ADLS_SQL_PARQUET_accountKey')]"
 					},
 					"AzureDataLakeStorage1_accountKey": {
 						"value": "[parameters('AzureDataLakeStorage1_accountKey')]"
@@ -320,8 +415,8 @@
 					"LS_SINK_PARQUET_accountKey": {
 						"value": "[parameters('LS_SINK_PARQUET_accountKey')]"
 					},
-					"LS_SOURCE_CSV_accountKey": {
-						"value": "[parameters('LS_SOURCE_CSV_accountKey')]"
+					"ADLS_SQL_PARQUET_properties_typeProperties_url": {
+						"value": "[parameters('ADLS_SQL_PARQUET_properties_typeProperties_url')]"
 					},
 					"AzureDataLakeStorage1_properties_typeProperties_url": {
 						"value": "[parameters('AzureDataLakeStorage1_properties_typeProperties_url')]"
@@ -379,9 +474,6 @@
 					},
 					"LS_SINK_PARQUET_properties_typeProperties_url": {
 						"value": "[parameters('LS_SINK_PARQUET_properties_typeProperties_url')]"
-					},
-					"LS_SOURCE_CSV_properties_typeProperties_url": {
-						"value": "[parameters('LS_SOURCE_CSV_properties_typeProperties_url')]"
 					}
 				}
 			},
@@ -401,8 +493,61 @@
 					"factoryName": {
 						"value": "[parameters('factoryName')]"
 					},
+					"LS_SOURCE_CSV_accountKey": {
+						"value": "[parameters('LS_SOURCE_CSV_accountKey')]"
+					},
 					"LS_SQL_TO_ADLS_accountKey": {
 						"value": "[parameters('LS_SQL_TO_ADLS_accountKey')]"
+					},
+					"LS_ONPrem_SqlServer_DW_password": {
+						"value": "[parameters('LS_ONPrem_SqlServer_DW_password')]"
+					},
+					"LS_SOURCE_CSV_properties_typeProperties_url": {
+						"value": "[parameters('LS_SOURCE_CSV_properties_typeProperties_url')]"
+					},
+					"LS_SQL_TO_ADLS_properties_typeProperties_url": {
+						"value": "[parameters('LS_SQL_TO_ADLS_properties_typeProperties_url')]"
+					},
+					"integrationRuntime1_properties_typeProperties_linkedInfo_resourceId": {
+						"value": "[parameters('integrationRuntime1_properties_typeProperties_linkedInfo_resourceId')]"
+					},
+					"LS_ONPrem_SqlServer_DW_properties_typeProperties_server": {
+						"value": "[parameters('LS_ONPrem_SqlServer_DW_properties_typeProperties_server')]"
+					},
+					"LS_ONPrem_SqlServer_DW_properties_typeProperties_database": {
+						"value": "[parameters('LS_ONPrem_SqlServer_DW_properties_typeProperties_database')]"
+					},
+					"LS_ONPrem_SqlServer_DW_properties_typeProperties_userName": {
+						"value": "[parameters('LS_ONPrem_SqlServer_DW_properties_typeProperties_userName')]"
+					}
+				}
+			},
+			"dependsOn": [
+				"[resourceId('Microsoft.Resources/deployments', 'adf-dev-chevronproject_ArmTemplate_0')]"
+			]
+		},
+		{
+			"name": "adf-dev-chevronproject_ArmTemplate_2",
+			"type": "Microsoft.Resources/deployments",
+			"apiVersion": "2024-03-01",
+			"properties": {
+				"mode": "incremental",
+				"templateLink": {
+					"uri": "[concat(parameters('containerUri'), '/ArmTemplate_2.json', parameters('containerSasToken'))]",
+					"contentVersion": "1.0.0.0"
+				},
+				"parameters": {
+					"factoryName": {
+						"value": "[parameters('factoryName')]"
+					},
+					"LS_Parent_SqlServer_DW_password": {
+						"value": "[parameters('LS_Parent_SqlServer_DW_password')]"
+					},
+					"LS_Parent_SqlServer_DW1_password": {
+						"value": "[parameters('LS_Parent_SqlServer_DW1_password')]"
+					},
+					"LS_Parent_SqlServer_DW2_password": {
+						"value": "[parameters('LS_Parent_SqlServer_DW2_password')]"
 					},
 					"LS_SQLSERVER_password": {
 						"value": "[parameters('LS_SQLSERVER_password')]"
@@ -413,8 +558,38 @@
 					"LS_SQLSERVER_DUM_password": {
 						"value": "[parameters('LS_SQLSERVER_DUM_password')]"
 					},
-					"LS_SQL_TO_ADLS_properties_typeProperties_url": {
-						"value": "[parameters('LS_SQL_TO_ADLS_properties_typeProperties_url')]"
+					"LS_SQLSERVER_TBLLKUP_password": {
+						"value": "[parameters('LS_SQLSERVER_TBLLKUP_password')]"
+					},
+					"LS_SRC_SQLSERVER_TO_ADLS_password": {
+						"value": "[parameters('LS_SRC_SQLSERVER_TO_ADLS_password')]"
+					},
+					"LS_Parent_SqlServer_DW_properties_typeProperties_server": {
+						"value": "[parameters('LS_Parent_SqlServer_DW_properties_typeProperties_server')]"
+					},
+					"LS_Parent_SqlServer_DW_properties_typeProperties_database": {
+						"value": "[parameters('LS_Parent_SqlServer_DW_properties_typeProperties_database')]"
+					},
+					"LS_Parent_SqlServer_DW_properties_typeProperties_userName": {
+						"value": "[parameters('LS_Parent_SqlServer_DW_properties_typeProperties_userName')]"
+					},
+					"LS_Parent_SqlServer_DW1_properties_typeProperties_server": {
+						"value": "[parameters('LS_Parent_SqlServer_DW1_properties_typeProperties_server')]"
+					},
+					"LS_Parent_SqlServer_DW1_properties_typeProperties_database": {
+						"value": "[parameters('LS_Parent_SqlServer_DW1_properties_typeProperties_database')]"
+					},
+					"LS_Parent_SqlServer_DW1_properties_typeProperties_userName": {
+						"value": "[parameters('LS_Parent_SqlServer_DW1_properties_typeProperties_userName')]"
+					},
+					"LS_Parent_SqlServer_DW2_properties_typeProperties_server": {
+						"value": "[parameters('LS_Parent_SqlServer_DW2_properties_typeProperties_server')]"
+					},
+					"LS_Parent_SqlServer_DW2_properties_typeProperties_database": {
+						"value": "[parameters('LS_Parent_SqlServer_DW2_properties_typeProperties_database')]"
+					},
+					"LS_Parent_SqlServer_DW2_properties_typeProperties_userName": {
+						"value": "[parameters('LS_Parent_SqlServer_DW2_properties_typeProperties_userName')]"
 					},
 					"LS_SQLSERVER_properties_typeProperties_server": {
 						"value": "[parameters('LS_SQLSERVER_properties_typeProperties_server')]"
@@ -442,29 +617,15 @@
 					},
 					"LS_SQLSERVER_DUM_properties_typeProperties_userName": {
 						"value": "[parameters('LS_SQLSERVER_DUM_properties_typeProperties_userName')]"
-					}
-				}
-			},
-			"dependsOn": [
-				"[resourceId('Microsoft.Resources/deployments', 'adf-dev-chevronproject_ArmTemplate_0')]"
-			]
-		},
-		{
-			"name": "adf-dev-chevronproject_ArmTemplate_2",
-			"type": "Microsoft.Resources/deployments",
-			"apiVersion": "2024-03-01",
-			"properties": {
-				"mode": "incremental",
-				"templateLink": {
-					"uri": "[concat(parameters('containerUri'), '/ArmTemplate_2.json', parameters('containerSasToken'))]",
-					"contentVersion": "1.0.0.0"
-				},
-				"parameters": {
-					"factoryName": {
-						"value": "[parameters('factoryName')]"
 					},
-					"LS_SRC_SQLSERVER_TO_ADLS_password": {
-						"value": "[parameters('LS_SRC_SQLSERVER_TO_ADLS_password')]"
+					"LS_SQLSERVER_TBLLKUP_properties_typeProperties_server": {
+						"value": "[parameters('LS_SQLSERVER_TBLLKUP_properties_typeProperties_server')]"
+					},
+					"LS_SQLSERVER_TBLLKUP_properties_typeProperties_database": {
+						"value": "[parameters('LS_SQLSERVER_TBLLKUP_properties_typeProperties_database')]"
+					},
+					"LS_SQLSERVER_TBLLKUP_properties_typeProperties_userName": {
+						"value": "[parameters('LS_SQLSERVER_TBLLKUP_properties_typeProperties_userName')]"
 					},
 					"LS_SRC_SQLSERVER_TO_ADLS_properties_typeProperties_server": {
 						"value": "[parameters('LS_SRC_SQLSERVER_TO_ADLS_properties_typeProperties_server')]"
@@ -474,6 +635,26 @@
 					},
 					"LS_SRC_SQLSERVER_TO_ADLS_properties_typeProperties_userName": {
 						"value": "[parameters('LS_SRC_SQLSERVER_TO_ADLS_properties_typeProperties_userName')]"
+					}
+				}
+			},
+			"dependsOn": [
+				"[resourceId('Microsoft.Resources/deployments', 'adf-dev-chevronproject_ArmTemplate_1')]"
+			]
+		},
+		{
+			"name": "adf-dev-chevronproject_ArmTemplate_3",
+			"type": "Microsoft.Resources/deployments",
+			"apiVersion": "2024-03-01",
+			"properties": {
+				"mode": "incremental",
+				"templateLink": {
+					"uri": "[concat(parameters('containerUri'), '/ArmTemplate_3.json', parameters('containerSasToken'))]",
+					"contentVersion": "1.0.0.0"
+				},
+				"parameters": {
+					"factoryName": {
+						"value": "[parameters('factoryName')]"
 					},
 					"EVENTTRIGGER_MANUALEFILES1_properties_typeProperties_scope": {
 						"value": "[parameters('EVENTTRIGGER_MANUALEFILES1_properties_typeProperties_scope')]"
@@ -481,7 +662,7 @@
 				}
 			},
 			"dependsOn": [
-				"[resourceId('Microsoft.Resources/deployments', 'adf-dev-chevronproject_ArmTemplate_1')]"
+				"[resourceId('Microsoft.Resources/deployments', 'adf-dev-chevronproject_ArmTemplate_2')]"
 			]
 		}
 	]
